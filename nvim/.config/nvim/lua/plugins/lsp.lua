@@ -9,7 +9,7 @@ return {
 			config = function()
 				require("mason").setup()
 				require("mason-lspconfig").setup({
-					ensure_installed = { "dockerls", "ts_ls", "intelephense", "pylsp", "ruff" },
+					ensure_installed = { "dockerls", "ts_ls", "intelephense", "pylsp", "ruff", "html" },
 				})
 			end,
 			cond = function()
@@ -123,6 +123,22 @@ return {
 					end, "[T]oggle Inlay [H]ints")
 				end
 			end,
+		})
+
+		-- Configure individual LSPs
+
+		vim.lsp.config("html", {
+			init_options = { provideFormatter = true },
+			settings = {
+				html = {
+					format = {
+						-- don't reformat the contents of these tags
+						contentUnformatted = "pre,code,textarea",
+						-- also treat these as unformatted nodes
+						unformatted = "pre,code,textarea",
+					},
+				},
+			},
 		})
 	end,
 }
