@@ -22,7 +22,6 @@ concat(
 '''
 
 [aliases]
-publish = [ "git", "push", "--allow-new" ]
 pull = [ "git", "fetch" ]
 push = [ "git", "push" ]
 
@@ -49,6 +48,10 @@ bk = ["bookmark", "list", "--all-remotes", "--no-pager"]
 
 [git]
 colocate = false
+
+# Automatically track remote bookmarks
+[remotes.origin]
+auto-track-bookmarks = "*"
 
 # override user.email if the repository is located under ~/oss
 [[--scope]]
