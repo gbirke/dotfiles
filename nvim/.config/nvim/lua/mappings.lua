@@ -37,7 +37,7 @@ wk.add({
 		group = "Git",
 	},
 	{ "<leader>gf", "<cmd>lua require('telescope.builtin').git_files()<CR>", desc = "Git files", group = "Telescope" },
-	{ "<leader>gr", "<cmd>lua require('telescope.builtin').live_grep()<CR>", desc = "Grep", group = "Telescope" },
+	{ "<leader>sg", "<cmd>lua require('telescope.builtin').live_grep()<CR>", desc = "Grep", group = "Telescope" },
 	{ "<leader>gs", ":Git<CR>", desc = "Git status", group = "Git" },
 	{ "<leader>h", "<cmd>lua require('telescope.builtin').help_tags()<CR>", desc = "Help", group = "Telescope" },
 	{ "<leader>ne", ":NvimTreeToggle<CR>", desc = "Toggle file tree" },
