@@ -13,7 +13,9 @@ return {
 	-- hyprland config
 	{
 		"luckasRanarison/tree-sitter-hyprlang",
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		dependencies = {
+			{ "nvim-treesitter/nvim-treesitter", branch = "main" },
+		},
 	},
 
 	-- languages I haven't used in a while
