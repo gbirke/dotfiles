@@ -47,9 +47,6 @@ return {
 	-- Automatically regenerate .spl files from word lists
 	"micarmst/vim-spellsync",
 
-	-- Run tests with keystrokes
-	"vim-test/vim-test",
-
 	-- Move Lines with Shift-<Up> and Shift-<Down>
 	"vim-scripts/upAndDown",
 
