@@ -1,6 +1,8 @@
 " I want my Markdown to have 'hard wrap' mode on by default
 
-setlocal textwidth=74
+" Disabled 74 char hard wrap for now, most markdown documents I edit don't use
+" soft wrap
+" setlocal textwidth=74
 
 " Break lines while in insert mode (hard wrap)
 setlocal formatoptions-=l
