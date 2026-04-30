@@ -42,10 +42,5 @@ wk.add({
 	{ "<leader>h", "<cmd>lua require('telescope.builtin').help_tags()<CR>", desc = "Help", group = "Telescope" },
 	{ "<leader>ne", ":NvimTreeToggle<CR>", desc = "Toggle file tree" },
 	{ "<leader>nf", ":NvimTreeFindFile<CR>", desc = "Show current file in tree" },
-	{ "<leader>tf", ":TestFile<CR>", desc = "Test file" },
-	{ "<leader>tl", ":TestLast<CR>", desc = "Test last" },
-	{ "<leader>tn", ":TestNearest<CR>", desc = "Test nearest" },
-	{ "<leader>ts", ":TestSuite<CR>", desc = "Test suite" },
-	{ "<leader>tv", ":TestVisit<CR>", desc = "Test visit" },
 	{ "z=", "<cmd>lua require('telescope.builtin').spell_suggest()<CR>", desc = "Spell suggest" },
 })
