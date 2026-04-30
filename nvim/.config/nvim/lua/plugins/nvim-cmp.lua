@@ -1,7 +1,7 @@
 return {
 	"hrsh7th/nvim-cmp",
 	dependencies = {
-		-- LuaSnip is its own file, so we don't list it here as dependency because it'll look weird in the Lazy dashboard
+		-- LuaSnip is also required in snippets.lua, so we don't list it here as dependency because it'll look weird in the Lazy dashboard
 		-- 'L3MON4D3/LuaSnip',
 		"rafamadriz/friendly-snippets",
 		"saadparwaiz1/cmp_luasnip",

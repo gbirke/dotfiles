@@ -1,6 +1,6 @@
 return {
 	"L3MON4D3/LuaSnip",
-	tag = "v2.*",
+	version = "v2.*",
 	config = function()
 		require("luasnip.loaders.from_vscode").lazy_load()
 
