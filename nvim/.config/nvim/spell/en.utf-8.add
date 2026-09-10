@@ -171,3 +171,5 @@ GPG
 Jujutsu
 VCS
 CSVs
+systemd
+NixOS
