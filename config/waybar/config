@@ -21,7 +21,7 @@
 		"format": " {}  ",
 		"return-type": "json",
 		"signal": 2,
-		"on-click": "~/.config/sway/scripts/switch-keyboard '1:1:AT_Translated_Set_2_keyboard'"
+		"on-click": "~/.config/sway/scripts/switch-keyboard"
 	},
 	"battery": {
 		"format": "{capacity}% {icon}",

@@ -1,0 +1,18 @@
+#!/bin/bash
+#
+# Reset the active keyboard layout to index 0 for every keyboard that has
+# more than one layout configured. Use this to bring keyboards back in sync
+# after they have drifted apart.
+#
+# Send SIGRTMIN to waybar to notify the custom module that the layout has
+# changed.
+#
+# Copyright (C) 2023 Gabriel Birke <gb@birke-software.de>
+
+swaymsg -t get_inputs -r \
+	| jq -r '[.[] | select(.type == "keyboard" and (.xkb_layout_names | length) > 1) | .identifier] | unique[]' \
+	| while read -r input; do
+		swaymsg input "$input" xkb_switch_layout 0
+	done
+
+pkill -SIGRTMIN+2 waybar

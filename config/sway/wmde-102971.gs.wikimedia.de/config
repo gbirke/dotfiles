@@ -1,4 +1,11 @@
+# Thinkpad Laptop Keyboard 
 input "1:1:AT_Translated_Set_2_keyboard" {
+	xkb_layout de,de
+	xkb_variant us,
+}
+
+# My Perixx USB Keyboard
+input "1452:591:SONiX_USB_Keyboard" {
 	xkb_layout de,de
 	xkb_variant us,
 }
@@ -6,10 +13,17 @@ input "1:1:AT_Translated_Set_2_keyboard" {
 # Keyboard in Room 315, Desk 7
 input "1133:49948:Logitech_USB_Keyboard" {
 	xkb_layout de,de
-	xkb_variant us
+	xkb_variant us,
 }
 
-bindsym $mod+BackSpace exec ~/.config/sway/scripts/switch-keyboard "1:1:AT_Translated_Set_2_keyboard"
+# Rossano keyboard on Desk_2 Room 315
+input "1241:5890:USB_Keyboard" {
+	xkb_layout de,de
+	xkb_variant us,
+}
+
+# Add "SWitch all keboards" keybind
+bindsym $mod+BackSpace exec ~/.config/sway/scripts/switch-keyboard
 
 # Set default background image from Sway package on Ubuntu
 output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill

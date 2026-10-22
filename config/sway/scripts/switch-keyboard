@@ -8,10 +8,19 @@
 # Copyright (C) 2023 Gabriel Birke <gb@birke-software.de>
 
 
-if [ -z "$1" ]; then
-	echo "You need to provide a sway input identifier. Run 'swaymsg -t get_inputs'"
-	exit 1
+if [ -n "$1" ]; then
+	swaymsg input "$1" xkb_switch_layout next
+else
+	# No argument: switch the layout of every keyboard that has more than one
+	# layout configured. Power buttons, media keys, etc. only have a single
+	# layout, so they are skipped. Identifiers are deduplicated because some
+	# keyboards expose two keyboard interfaces (main keys + media keys) under
+	# the same identifier.
+	swaymsg -t get_inputs -r \
+		| jq -r '[.[] | select(.type == "keyboard" and (.xkb_layout_names | length) > 1) | .identifier] | unique[]' \
+		| while read -r input; do
+			swaymsg input "$input" xkb_switch_layout next
+		done
 fi
 
-swaymsg input "$1" xkb_switch_layout next
 pkill -SIGRTMIN+2 waybar
