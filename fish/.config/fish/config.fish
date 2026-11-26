@@ -5,6 +5,7 @@
 
 # TODO - when all my machines have fish 3.6, replace `set -u fish_user_paths` with `fish_add_path`
 
+fish_add_path ~/.local/bin
 source ~/.config/fish/abbrevs.fish
 
 # set nvim as the git editor
