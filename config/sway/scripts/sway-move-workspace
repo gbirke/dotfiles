@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# sway-move-workspace — interactively move a sway workspace to another output.
+#
+# Assumes wofi as the launcher. To switch later, either set the LAUNCHER
+# environment variable or edit the line below (e.g. to rofi, bemenu, ...).
+#
+# Usage:
+#   sway-move-workspace
+#   LAUNCHER=rofi sway-move-workspace
+
+set -uo pipefail
+
+LAUNCHER="${LAUNCHER:-wofi}"
+
+# Run the launcher in dmenu mode: candidates on stdin, selection on stdout.
+dmenu() {
+  "$LAUNCHER" --dmenu -p "$1"
+}
+
+notify() {
+  # Best-effort desktop notification, a plain message otherwise.
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send 'sway-move-workspace' "$1"
+  else
+    printf '%s\n' "$1" >&2
+  fi
+}
+
+# Workspace registry (name + output). Reused by both menus.
+workspaces_json="$(swaymsg -t get_workspaces)"
+
+# ---------------------------------------------------------------------------
+# 1. pick a workspace
+#
+# Each line is "<name>\t<output>\t<windows>", where <windows> is a
+# comma-separated list of "app: title" labels gathered from get_tree.
+# ---------------------------------------------------------------------------
+ws_line="$(
+  swaymsg -t get_tree \
+    | jq --argjson ws "$workspaces_json" -r '
+        def winlabel:
+          (.app_id // .window_properties.class // .window_properties.instance) as $app
+          | .name as $title
+          | if ($app != null and $app != "")
+            then (if ($title != null and $title != "") then $app + ": " + $title else $app end)
+            else ($title // "?")
+            end;
+
+        ([ .. | objects | select(.type == "workspace") ]
+         | map({
+             key: (.name | tostring),
+             value: ([ .. | objects | select(.type == "con" and (.app_id or .window_properties))]
+                     | map(winlabel) | join(", "))
+           })
+         | from_entries) as $winmap
+        | $ws
+        | sort_by(.name | tonumber?)
+        | .[]
+        | [ .name, (.output // ""), ($winmap[.name | tostring] // "") ]
+        | @tsv
+      ' \
+    | dmenu 'Move workspace'
+)"
+
+if [[ -z "$ws_line" ]]; then
+  exit 0   # cancelled
+fi
+
+IFS=$'\t' read -r ws_name ws_output _windows <<< "$ws_line"
+
+# ---------------------------------------------------------------------------
+# 2. pick the destination output
+#
+# Each line is "<output>\tworkspaces: <names>".
+# ---------------------------------------------------------------------------
+output_line="$(
+  swaymsg -t get_outputs \
+    | jq --argjson ws "$workspaces_json" -r '
+        ($ws | group_by(.output)
+             | map({key: (.[0].output // "none"),
+                    value: (map(.name) | join(" "))})
+             | from_entries) as $wsperoutput
+        | sort_by(.name)
+        | .[]
+        | select(.active)
+        | [
+            .name,
+            (($wsperoutput[.name] // "") | if . == "" then "" else "workspaces: " + . end)
+          ]
+        | @tsv
+      ' \
+    | dmenu 'Move to output'
+)"
+
+if [[ -z "$output_line" ]]; then
+  exit 0
+fi
+
+IFS=$'\t' read -r out_name _rest <<< "$output_line"
+
+# ---------------------------------------------------------------------------
+# 3. move
+# ---------------------------------------------------------------------------
+if [[ "$out_name" == "$ws_output" ]]; then
+  notify "'$ws_name' is already on $out_name"
+  exit 0
+fi
+
+swaymsg workspace "$ws_name"
+swaymsg move workspace to output "$out_name"

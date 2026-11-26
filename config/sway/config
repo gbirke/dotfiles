@@ -193,6 +193,8 @@ input type:keyboard xkb_numlock enabled
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
+
+	bindsym $mod+. exec ~/.config/sway/scripts/sway-move-workspace
 #
 # Scratchpad:
 #
