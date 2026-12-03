@@ -1,11 +1,17 @@
 #!/bin/bash
-#
-# Send signal to Sway to switch keyboard layouts
-# Send SIGRTMIN to waybar to notify the custom module that the layout has changed.
-#
-# This script avoid the necessity for polling in the custom keyboard module
 # 
-# Copyright (C) 2023 Gabriel Birke <gb@birke-software.de>
+# This script switches keyboard layouts in Sway an signals to Waybar.
+#
+# ATTENTION: All attached keyboards that should switch must have the same 
+#            number and order of keyboard layouts! One-leyout keyboards
+#            are unaffected
+#
+# Send SIGRTMIN to waybar to notify the custom module that the layout has changed.
+# Sending the SIGRTMIN avoids the necessity for polling in the custom waybar 
+# keyboard module
+# 
+# Copyright (C) 2026 Gabriel Birke <gb@birke-software.de>
+# MIT License
 
 
 if [ -n "$1" ]; then
@@ -16,10 +22,19 @@ else
 	# layout, so they are skipped. Identifiers are deduplicated because some
 	# keyboards expose two keyboard interfaces (main keys + media keys) under
 	# the same identifier.
+	#
+	# Use an absolute layout index instead of `xkb_switch_layout next`: the
+	# relative `next` switch is broken in sway < 1.8
+	# (https://github.com/swaywm/sway/issues/6011). The keyboards share a
+	# single keymap group, so toggling each device with `next` flips that group
+	# an even number of times and lands back on the original layout.
+	next_index=$(swaymsg -t get_inputs -r \
+		| jq -r '[.[] | select(.type == "keyboard" and (.xkb_layout_names | length) > 1)][0]
+			| (.xkb_active_layout_index + 1) % (.xkb_layout_names | length)')
 	swaymsg -t get_inputs -r \
 		| jq -r '[.[] | select(.type == "keyboard" and (.xkb_layout_names | length) > 1) | .identifier] | unique[]' \
 		| while read -r input; do
-			swaymsg input "$input" xkb_switch_layout next
+			swaymsg input "$input" xkb_switch_layout "$next_index"
 		done
 fi
 
