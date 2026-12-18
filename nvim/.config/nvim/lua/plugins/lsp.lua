@@ -1,29 +1,38 @@
 return {
 	"neovim/nvim-lspconfig",
-	dependencies = {
-		{
-			"williamboman/mason.nvim",
-			dependencies = {
-				"williamboman/mason-lspconfig.nvim",
-			},
-			config = function()
-				require("mason").setup()
-				require("mason-lspconfig").setup({
-					ensure_installed = { "dockerls", "ts_ls", "intelephense", "pylsp", "ruff", "html" },
-				})
-			end,
-			cond = function()
-				if vim.fn.has("unix") == 0 then
-					return true
-				end
-				-- TODO: Disable on NixOS when we have a list of NixOS-specific LSPs
-				-- local is_nixos = vim.fn.filereadable("/etc/NIXOS") == 1
-				return true
-				-- return !is_nixos
-			end,
-		}, -- END Mason dependency
-	},
 	config = function()
+		-- Enable LSPs
+		-- See :help lspconfig-all to see list of LSPs for all languages
+		vim.lsp.enable({
+			"ansiblels",
+			"basedpyright", -- Python LSP and type checker
+			"docker_language_server",
+			"eslint", -- does more than linting, uses vscode-langservers-extracted to provide LSP for JavaScript/Typescript
+			"gopls",
+			"html",
+			"intelephense", -- PHP LSP
+			"jsonls",
+			"lua_ls",
+			"marksman", -- Markdown LSP
+			"pylsp",
+			"ts_ls", -- replace with tsc when my projects have migrated to TypeScript 7
+		})
+
+		-- Configure individual LSPs
+		vim.lsp.config("html", {
+			init_options = { provideFormatter = true },
+			settings = {
+				html = {
+					format = {
+						-- don't reformat the contents of these tags
+						contentUnformatted = "pre,code,textarea",
+						-- also treat these as unformatted nodes
+						unformatted = "pre,code,textarea",
+					},
+				},
+			},
+		})
+
 		-- Set global, LSP-related keybindings
 		local opts = { noremap = true, silent = true }
 		vim.keymap.set(
@@ -123,22 +132,6 @@ return {
 					end, "[T]oggle Inlay [H]ints")
 				end
 			end,
-		})
-
-		-- Configure individual LSPs
-
-		vim.lsp.config("html", {
-			init_options = { provideFormatter = true },
-			settings = {
-				html = {
-					format = {
-						-- don't reformat the contents of these tags
-						contentUnformatted = "pre,code,textarea",
-						-- also treat these as unformatted nodes
-						unformatted = "pre,code,textarea",
-					},
-				},
-			},
 		})
 	end,
 }
