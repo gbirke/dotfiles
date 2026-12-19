@@ -1,0 +1,97 @@
+# External Neovim tools 
+# Install with: brew bundle install --file=Brewfile
+# Requires a recent Homebrew Bundle with go/npm entries.
+#
+# First version migrated from Mason on 2026-12-18
+
+# Runtimes needed for Go development and the Go/npm installations below.
+brew "go"
+brew "node"
+
+# Ansible YAML LSP
+brew "ansible-language-server"
+
+# CSS Linter
+brew "stylelint"
+
+# Dockerfile, Compose and Bake LSP
+brew "docker-language-server"
+
+# Git commit message Linter - length, punctuaction, empty lines, etc
+brew "gitlint"
+
+# Go Formatter for imports - automatically add/remove imports
+brew "goimports"
+
+# Go Formatter for imports - group them into stdlib, dependencies and project group
+go "github.com/incu6us/goimports-reviser/v3"
+
+# Go Linter and formatter
+brew "golangci-lint"
+
+# Go Formatter for struct fields (formatting action to add/remove tags, e.g. `json:`)
+brew "gomodifytags"
+
+# Go LSP
+brew "gopls"
+
+# Dockerfile Linter
+brew "hadolint"
+
+# HTML, JSON and ESLint LSPs
+brew "vscode-langservers-extracted" # Mason: html-lsp, json-lsp
+
+# JavaScript and TypeScript Linter - A daemon for faster startup, wrapping around the project-local eslint
+brew "eslint_d" 
+
+# Lua LSP
+brew "lua-language-server"
+
+# Lua Linter
+brew "luacheck"
+
+# Lua Formatter
+brew "stylua"
+
+# Markdown Formatter
+brew "markdown-toc"
+
+# Markdow Linter
+brew "markdownlint-cli"
+
+# Markdown LSP
+brew "marksman"
+
+# PHP LSP
+npm "intelephense"
+
+# PHP Coding Style Linter and Formatter - phpcs and phpcbf commands
+brew "php-code-sniffer" 
+
+# PHP Linter
+brew "phpstan"
+
+# Python LSP
+brew "python-lsp-server"
+
+# Python LSP and static type checker / linter
+brew "basedpyright"
+
+# Python Linter and Formatter
+brew "ruff"
+
+# Shell Linter
+brew "shellcheck"
+
+# Typescript LSP - Drop when all my projects have migrated to TypeScript >= 7.0
+brew "typescript-language-server"
+
+# Typescript 7 LSP (and compiler)
+brew "tsc"
+
+# Prose Linter
+brew "vale"
+
+# goimports-reviser is installed in Go's bin directory (GOBIN, or GOPATH/bin).
+# Intelephense is installed in npm's global bin directory.
+# Make sure both locations are on the PATH inherited by Neovim.
