@@ -1,9 +1,5 @@
 return {
 	"mfussenegger/nvim-lint",
-	dependencies = {
-		-- We already require mason in lsp.lua, but for completeness sake and easier installation of linters we require it here again
-		"williamboman/mason.nvim",
-	},
 	event = {
 		"BufReadPre",
 		"BufNewFile",
@@ -12,7 +8,7 @@ return {
 		local lint = require("lint")
 
 		lint.linters_by_ft = {
-			python = { "flake8" },
+			python = { "ruff" },
 			javascript = { "eslint_d" },
 			typescript = { "eslint_d" },
 			dockerfile = { "hadolint" },
