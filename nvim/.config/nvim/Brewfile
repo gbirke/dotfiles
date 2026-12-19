@@ -95,3 +95,9 @@ brew "vale"
 # goimports-reviser is installed in Go's bin directory (GOBIN, or GOPATH/bin).
 # Intelephense is installed in npm's global bin directory.
 # Make sure both locations are on the PATH inherited by Neovim.
+
+# -------------------------------------------------------------
+# Treesitter dependencies (for the tree-sitter plugin to install parsers)
+# -------------------------------------------------------------
+brew "tree-sitter"
+brew "tree-sitter-cli"

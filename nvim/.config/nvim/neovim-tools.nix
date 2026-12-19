@@ -95,4 +95,18 @@ with pkgs;
 
   # Prose Linter
   vale
+
+  # -------------------------------------------
+  # Treesitter dependencies (to download and compile the parsers)
+  # -------------------------------------------
+
+  # Treesitter parser generator and compiler
+  tree-sitter
+
+  # Native compiler toolchain for Treesitter parsers
+  gcc
+
+  # Downloading and extracting parser sources
+  curl
+  gnutar
 ]
