@@ -34,12 +34,19 @@ Make sure Neovim inherits a PATH containing:
 
 The [flake](flake.nix) contains a development shell and an installable package containing the external tools. It currently uses nixpkgs-unstable.
 
-To try the tools in a shell without installing them into a profile:
+To try the configuration and tools without installing them into a profile, run
+this from the directory containing `flake.nix`:
 
 ```sh
 nix develop
 nvim
 ```
+
+The shell's `nvim` reads this checkout directly, including uncommitted changes.
+Its plugins, data, state and cache are kept separately under
+`${XDG_CACHE_HOME:-~/.cache}/nvim-dev/`, rather than the normal Neovim
+directories. The first launch may need to download plugins. The isolation
+applies to `nvim` only, not to other commands in the shell.
 
 Commit the Nix files and the generated `flake.lock` to version control so that the standalone flake uses a reproducible Nixpkgs revision.
 

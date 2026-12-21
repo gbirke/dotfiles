@@ -26,10 +26,30 @@
     {
       # nix develop
       devShells = forAllSystems (system:
-        let pkgs = pkgsFor system;
+        let
+          pkgs = pkgsFor system;
+          devNvim = pkgs.writeShellScriptBin "nvim" ''
+            if [ ! -f "$NVIM_DEV_CONFIG_DIR/init.lua" ]; then
+              echo "Enter nix develop from the Neovim configuration directory." >&2
+              exit 1
+            fi
+
+            config_dir="$NVIM_DEV_CONFIG_DIR"
+            config_id="$(printf '%s' "$config_dir" | ${pkgs.coreutils}/bin/cksum | ${pkgs.coreutils}/bin/cut -d ' ' -f 1)"
+            dev_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/nvim-dev/$config_id"
+            export NVIM_APPNAME="$(${pkgs.coreutils}/bin/basename "$config_dir")"
+            export XDG_CONFIG_HOME="$(${pkgs.coreutils}/bin/dirname "$config_dir")"
+            export XDG_DATA_HOME="$dev_dir/data"
+            export XDG_STATE_HOME="$dev_dir/state"
+            export XDG_CACHE_HOME="$dev_dir/cache"
+            exec ${pkgs.neovim}/bin/nvim "$@"
+          '';
         in {
           default = pkgs.mkShell {
-            packages = packagesFor pkgs;
+            packages = [ devNvim ] ++ packagesFor pkgs;
+            shellHook = ''
+              export NVIM_DEV_CONFIG_DIR="$PWD"
+            '';
           };
         }
       );
@@ -40,7 +60,7 @@
         in {
           default = pkgs.buildEnv {
             name = "neovim-tools";
-            paths = packagesFor pkgs;
+            paths = [ pkgs.neovim ] ++ packagesFor pkgs;
             pathsToLink = [ "/bin" ];
           };
         }
