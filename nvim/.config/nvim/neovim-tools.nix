@@ -66,6 +66,9 @@ with pkgs;
   # Markdown LSP
   marksman
 
+  # Nix LSP
+  nil
+
   # PHP LSP
   intelephense # Unfree
 

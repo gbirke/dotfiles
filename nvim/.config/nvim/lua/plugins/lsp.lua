@@ -14,6 +14,7 @@ return {
 			"jsonls",
 			"lua_ls",
 			"marksman", -- Markdown LSP
+			"nil_ls", -- Nix LSP
 			"pylsp",
 			"ts_ls", -- replace with tsc when my projects have migrated to TypeScript 7
 		})
