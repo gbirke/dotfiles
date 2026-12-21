@@ -6,6 +6,7 @@ email = "gb@birke-software.de"
 
 [ui]
 default-command = "log"
+diff-editor = ":builtin"
 
 [templates]
 # show diff when editing description
