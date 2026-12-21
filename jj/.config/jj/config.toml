@@ -26,7 +26,7 @@ concat(
 pull = [ "git", "fetch" ]
 push = [ "git", "push" ]
 
-# for moving bookmark to current/previous commit
+# for moving bookmark to current/previous commit (no longer needed since we have "advance")
 tug = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@"]
 ptug = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@-"]
 
@@ -45,7 +45,7 @@ init = ["git", "init"]
 e = ["edit"]
 df = ["diff"]
 bk = ["bookmark", "list", "--all-remotes", "--no-pager"]
-
+bm = ["bookmark"]
 
 [git]
 colocate = false
