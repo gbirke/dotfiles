@@ -112,3 +112,8 @@
 	path = ~/src/WMDE/.gitconfig
 
 
+[url "ssh://gbirke@gerrit.wikimedia.org:29418/"]
+	insteadOf = https://gerrit.wikimedia.org/r/
+[gitreview]
+	remote = origin
+	username = gbirke
